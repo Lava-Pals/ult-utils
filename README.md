@@ -1,6 +1,6 @@
 # Ult Utils
 
-UltUtils is a collection of editor context menus and Prefabs for creating UltEvent logic for BONELAB.
+Ult Utils is a collection of editor context menus and Prefabs for creating UltEvent logic for BONELAB.
 
 ## Installation
 
