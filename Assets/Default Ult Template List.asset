@@ -12,5 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c9fdc3b6e179764eb48e504201f84fa, type: 3}
   m_Name: Default Ult Template List
   m_EditorClassIdentifier: 
-  templates:
-  - {fileID: 3121968683539268551, guid: ed6634408449ebc4ebe8ecc468cebc37, type: 3}
+  templates: []
