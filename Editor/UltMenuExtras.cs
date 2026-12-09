@@ -33,7 +33,7 @@ namespace LavaPals.Editor
         }
         private static void CreateRefTypeCall(Type type, out PersistentCall call1, out PersistentCall call2)
         {
-            var m = typeof(Reflectors).GetMethod("GetType", UltEventUtils.AnyAccessBindings, null, new Type[] { typeof(string), typeof(bool), typeof(bool) }, null);
+            var m = typeof(Reflectors).GetMethod("GetType", UltEventUtils.AnyAccessBindings, null, new Type[] { typeof(string) }, null);
             call1 = new(m, null);
             string name = $"{type.FullName}, {Path.GetFileName(type.Assembly.Location)}";
             call1.SetArguments(name.EndsWith(".dll") ? name[..^4] : name);
