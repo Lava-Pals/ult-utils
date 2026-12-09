@@ -2,9 +2,9 @@
     "name": "UltUtilsEditor",
     "rootNamespace": "LavaPals.UltUtils.Editor",
     "references": [
-        "GUID:7cd6d904fb8c0034d8cab196b3de4076",
         "GUID:57a6d82589ae03c4cabdc058f719f231",
-        "GUID:e10496b6cebad5d4dab20184ccfd9c6d"
+        "GUID:e10496b6cebad5d4dab20184ccfd9c6d",
+        "GUID:f7c292403b24ec84ba53c5459a94624b"
     ],
     "includePlatforms": [
         "Editor"

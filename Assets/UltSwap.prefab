@@ -67,7 +67,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 653669815430248734}
-  - component: {fileID: 7222062694736977291}
+  - component: {fileID: 7111058446646074384}
   m_Layer: 0
   m_Name: ReferenceHolder
   m_TagString: Untagged
@@ -90,7 +90,7 @@ Transform:
   m_Father: {fileID: 2831543656940873162}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7222062694736977291
+--- !u!114 &7111058446646074384
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -99,11 +99,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 3467549689869706084}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c5d9d3763b204c449d32ef3ab02d878, type: 3}
+  m_Script: {fileID: 11500000, guid: 9835b33782cfe6c4ea848a1877fd097f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_InteractorSource: {fileID: 6026726895879207356}
-  m_IgnoreHoverEvents: 0
+  heldValue: {fileID: 6026726895879207356}
 --- !u!1 &4979583813412797092
 GameObject:
   m_ObjectHideFlags: 0
@@ -113,7 +112,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3316532894921057248}
-  - component: {fileID: 4739359748981411830}
+  - component: {fileID: 1761455329572918196}
   m_Layer: 0
   m_Name: SwapSource
   m_TagString: Untagged
@@ -136,7 +135,7 @@ Transform:
   m_Father: {fileID: 2831543656940873162}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4739359748981411830
+--- !u!114 &1761455329572918196
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -145,11 +144,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 4979583813412797092}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2c5d9d3763b204c449d32ef3ab02d878, type: 3}
+  m_Script: {fileID: 11500000, guid: 9835b33782cfe6c4ea848a1877fd097f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_InteractorSource: {fileID: 0}
-  m_IgnoreHoverEvents: 0
+  heldValue: {fileID: 0}
 --- !u!1 &5825680361150100687
 GameObject:
   m_ObjectHideFlags: 0
@@ -270,7 +268,7 @@ MonoBehaviour:
         _Y: 0
         _Z: 0
         _W: 0
-        _Object: {fileID: 7222062694736977291}
+        _Object: {fileID: 7111058446646074384}
     - _Target: {fileID: 0}
       _MethodName: System.Text.RegularExpressions.Regex, System, Version=4.0.0.0,
         Culture=neutral, PublicKeyToken=b77a5c561934e089.Replace
@@ -310,7 +308,7 @@ MonoBehaviour:
         _Y: 0
         _Z: 0
         _W: 0
-        _Object: {fileID: 4739359748981411830}
+        _Object: {fileID: 1761455329572918196}
     - _Target: {fileID: 0}
       _MethodName: System.Text.RegularExpressions.Regex, System, Version=4.0.0.0,
         Culture=neutral, PublicKeyToken=b77a5c561934e089.Replace
@@ -387,11 +385,11 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 9060412397612502147}
-    - _Target: {fileID: 4739359748981411830}
-      _MethodName: get_interactorSource
+    - _Target: {fileID: 1761455329572918196}
+      _MethodName: get_HeldValue
       _PersistentArguments: []
-    - _Target: {fileID: 7222062694736977291}
-      _MethodName: set_interactorSource
+    - _Target: {fileID: 7111058446646074384}
+      _MethodName: set_HeldValue
       _PersistentArguments:
       - _Type: 15
         _Int: 7

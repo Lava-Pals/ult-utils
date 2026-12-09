@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: adec5d5d56c139c448ab41e310284ea2
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_ViewDataDictionary: {instanceID: 0}
+  - templatelist: {fileID: 11400000, guid: 57a806c0ab8dd5549a9e8a84b1e647c7, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

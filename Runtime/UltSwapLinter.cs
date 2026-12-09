@@ -1,9 +1,9 @@
 ﻿#if UNITY_EDITOR
 using System;
 using System.Collections.Generic;
+using UltEvents;
 using UnityEngine;
 using UnityEngine.Serialization;
-using UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.State;
 using Object = UnityEngine.Object;
 
 namespace UltUtils.Runtime
@@ -13,7 +13,7 @@ namespace UltUtils.Runtime
         public GameObject dummyGameObject;
         public GameObject referenceHolderGameObject;
         [FormerlySerializedAs("silence")] public bool silenced;
-        [NonSerialized] public XRInteractorAffordanceStateProvider ReferenceHolder;
+        [NonSerialized] public ObjectHolder ReferenceHolder;
         
         public static void SilenceLintersRecursively(GameObject go)
         {

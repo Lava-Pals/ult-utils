@@ -1,9 +1,9 @@
 ﻿#if UNITY_EDITOR
 using System.Collections.Generic;
+using UltEvents;
 using UltUtils.Runtime;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.State;
 
 namespace LavaPals.Editor
 {
@@ -33,6 +33,7 @@ namespace LavaPals.Editor
         public override void OnInspectorGUI()
         {
             var linter = (UltSwapLinter)target;
+            EditorGUILayout.HelpBox("UltSwaps are now obsolete. Please use SLZ's Reflectors class instead", MessageType.Warning);
 
             if (linter.silenced)
             {
@@ -58,8 +59,8 @@ namespace LavaPals.Editor
             if (!linter.ReferenceHolder)
             {
                 linter.ReferenceHolder =
-                    linter.referenceHolderGameObject.GetComponent<XRInteractorAffordanceStateProvider>()
-                    ?? linter.referenceHolderGameObject.gameObject.AddComponent<XRInteractorAffordanceStateProvider>();
+                    linter.referenceHolderGameObject.GetComponent<ObjectHolder>()
+                    ?? linter.referenceHolderGameObject.gameObject.AddComponent<ObjectHolder>();
             }
 
             if (!linter.dummyGameObject)
@@ -73,9 +74,9 @@ namespace LavaPals.Editor
                 return;
             }
 
-            if (linter.ReferenceHolder.interactorSource as Component)
+            if (linter.ReferenceHolder.HeldValue as Component)
             {
-                var component = (Component) linter.ReferenceHolder.interactorSource;
+                var component = (Component) linter.ReferenceHolder.HeldValue;
 
                 if (component.gameObject != linter.dummyGameObject)
                 {
@@ -85,7 +86,7 @@ namespace LavaPals.Editor
                 }
             }
             
-            if (linter.ReferenceHolder.interactorSource == null)
+            if (linter.ReferenceHolder.HeldValue == null)
             {
                 EditorGUILayout.HelpBox("This UltSwap is missing its dummy script! Add the script you would like to swap with to the 'Dummy' GameObject", MessageType.Error);
                 DisplayDummyComponents();
@@ -116,7 +117,7 @@ namespace LavaPals.Editor
                 
                 if (DrawGameObjectButton())
                 {
-                    linter.ReferenceHolder.interactorSource = linter.dummyGameObject;
+                    linter.ReferenceHolder.HeldValue = linter.dummyGameObject;
                     EditorUtility.SetDirty(linter.ReferenceHolder);
                     EditorGUIUtility.PingObject(linter.dummyGameObject);
                 }
@@ -124,7 +125,7 @@ namespace LavaPals.Editor
                 foreach (var component in linter.dummyGameObject.GetComponents<Component>())
                 {
                     if (!DrawComponentButton(component)) continue;
-                    linter.ReferenceHolder.interactorSource = component;
+                    linter.ReferenceHolder.HeldValue = component;
                     EditorUtility.SetDirty(linter.ReferenceHolder);
                     EditorGUIUtility.PingObject(component);
                 }

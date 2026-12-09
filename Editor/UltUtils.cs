@@ -4,7 +4,6 @@ using UltEvents;
 using UltUtils.Runtime;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.AffordanceSystem.State;
 
 namespace LavaPals.Editor
 { 
@@ -82,8 +81,8 @@ namespace LavaPals.Editor
                 
                 var dummyComponent = SetupDummyComponent(dummyGameObject, component);
                 
-                var referenceHolder = instance.transform.Find("Holders/ReferenceHolder").GetComponent<XRInteractorAffordanceStateProvider>();
-                referenceHolder.interactorSource = dummyComponent;
+                var referenceHolder = instance.transform.Find("Holders/ReferenceHolder").GetComponent<ObjectHolder>();
+                referenceHolder.HeldValue = dummyComponent;
                 
                 var swappedHolder = instance.transform.Find("Swapped").GetComponent<UltEventHolder>();
                 swappedHolder.Event.PersistentCallsList[0].SetMethod(null, dummyComponent);
@@ -116,8 +115,8 @@ namespace LavaPals.Editor
                 // The dummy GameObject has no use here
                 Object.DestroyImmediate(instance.transform.Find("Swapped").GetChild(0).gameObject);
                 
-                var referenceHolder = instance.transform.Find("Holders/ReferenceHolder").GetComponent<XRInteractorAffordanceStateProvider>();
-                referenceHolder.interactorSource = dummyObject;
+                var referenceHolder = instance.transform.Find("Holders/ReferenceHolder").GetComponent<ObjectHolder>();
+                referenceHolder.HeldValue = dummyObject;
                 
                 var swappedHolder = instance.transform.Find("Swapped").GetComponent<UltEventHolder>();
                 swappedHolder.Event.PersistentCallsList[0].SetMethod(null, dummyObject);
@@ -138,8 +137,8 @@ namespace LavaPals.Editor
                 // The dummy GameObject has no use here
                 Object.DestroyImmediate(instance.transform.Find("Swapped").GetChild(0).gameObject);
                 
-                var referenceHolder = instance.transform.Find("Holders/ReferenceHolder").GetComponent<XRInteractorAffordanceStateProvider>();
-                referenceHolder.interactorSource = dummyObject;
+                var referenceHolder = instance.transform.Find("Holders/ReferenceHolder").GetComponent<ObjectHolder>();
+                referenceHolder.HeldValue = dummyObject;
                 
                 var swappedHolder = instance.transform.Find("Swapped").GetComponent<UltEventHolder>();
                 swappedHolder.Event.PersistentCallsList[0].SetMethod(null, dummyObject);
@@ -167,8 +166,8 @@ namespace LavaPals.Editor
                 var swappedHolder = instance.transform.Find("Swapped").GetComponent<UltEventHolder>();
                 swappedHolder.Event.PersistentCallsList[0].SetMethod(null, dummyComponent);
             
-                var referenceHolder = instance.transform.Find("Holders/ReferenceHolder").GetComponent<XRInteractorAffordanceStateProvider>();
-                referenceHolder.interactorSource = dummyComponent;
+                var referenceHolder = instance.transform.Find("Holders/ReferenceHolder").GetComponent<ObjectHolder>();
+                referenceHolder.HeldValue = dummyComponent;
             
                 Undo.DestroyObjectImmediate(component.gameObject);
                 Undo.RegisterCreatedObjectUndo(instance, "Generate UltSwap (Manual)");
@@ -191,8 +190,8 @@ namespace LavaPals.Editor
                 var swappedHolder = instance.transform.Find("Swapped").GetComponent<UltEventHolder>();
                 swappedHolder.Event.PersistentCallsList[0].SetMethod(null, dummyGameObject);
             
-                var referenceHolder = instance.transform.Find("Holders/ReferenceHolder").GetComponent<XRInteractorAffordanceStateProvider>();
-                referenceHolder.interactorSource = dummyGameObject;
+                var referenceHolder = instance.transform.Find("Holders/ReferenceHolder").GetComponent<ObjectHolder>();
+                referenceHolder.HeldValue = dummyGameObject;
             
                 Undo.DestroyObjectImmediate(gameObject);
                 Undo.RegisterCreatedObjectUndo(instance, "Generate UltSwap on GameObject (Manual)");

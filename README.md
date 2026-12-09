@@ -13,15 +13,11 @@ The easiest way to install Ult Utils is via Unity's built in package manager (UP
 
 </details>
 
-Add the following packages:
-
-```
-https://github.com/holadivinus/BLXRComp.git
-```
+Add the following package:
 
 ```
 https://github.com/Lava-Pals/ult-utils.git
 ```
 
 > [!TIP]
-> Use the copy to clipboard button in the corner to avoid trailing spaces when copying these links!
+> Use the copy to clipboard button in the corner to avoid trailing spaces when copying the link!
